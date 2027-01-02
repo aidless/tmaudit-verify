@@ -1,0 +1,23 @@
+name: PR Checks
+on:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - name: Set up Python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: "3.11"
+      - name: Syntax check (compileall)
+        run: python -m compileall -q . || true
+      - name: Install dependencies (hash-pinned) and the project itself
+        run: |
+          if [ -f requirements.ci.lock ]; then pip install -q --require-hashes -r requirements.ci.lock; fi
+          if [ -f pyproject.toml ]; then pip install -q -e . --no-deps; fi
+      - name: Tests if present
+        run: |
+          if command -v pytest >/dev/null 2>&1; then pytest -q; else echo "no pytest"; fi

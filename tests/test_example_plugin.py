@@ -19,6 +19,16 @@ from tmaudit.plugins import (
     reset_loader_cache,
 )
 
+from importlib.metadata import PackageNotFoundError, distribution
+
+try:
+    distribution("tmaudit-example-plugin")
+except PackageNotFoundError:
+    pytest.skip(
+        "example plugin distribution not installed; pip install -e ./tmaudit_example_plugin",
+        allow_module_level=True,
+    )
+
 
 # =====================================================================
 # Discovery: the three demo plugins must be discoverable

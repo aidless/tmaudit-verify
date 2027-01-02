@@ -74,3 +74,5 @@ The holes, including ones a green suite used to miss, are in
 ## License
 
 MIT, same as upstream. See [LICENSE](LICENSE).
+
+[Earlier technical notes and dated results](https://github.com/aidless/tmaudit-verify/blob/a21b138cc8087f920cff8d4abec1281ead02c9be/README.md)
