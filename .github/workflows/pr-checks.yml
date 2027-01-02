@@ -13,11 +13,12 @@ jobs:
         with:
           python-version: "3.11"
       - name: Syntax check (compileall)
-        run: python -m compileall -q . || true
+        run: python -m compileall -q .
       - name: Install dependencies (hash-pinned) and the project itself
         run: |
           if [ -f requirements.ci.lock ]; then pip install -q --require-hashes -r requirements.ci.lock; fi
           if [ -f pyproject.toml ]; then pip install -q -e . --no-deps; fi
+          python -m pip install -e ./tmaudit_example_plugin --no-deps
       - name: Tests if present
         run: |
-          if command -v pytest >/dev/null 2>&1; then pytest -q; else echo "no pytest"; fi
+          python -m pytest -q
